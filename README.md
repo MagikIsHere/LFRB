@@ -1,6 +1,8 @@
 # LFRB Enterprise
 
-A C++20 shared-memory messaging library for latency-sensitive applications. It pairs the existing in-process SPSC queue with a relocatable cross-process transport, variable-length zero-copy frames, adaptive peer parking, and read-only diagnostics.
+[![CI](https://github.com/MagikIsHere/LFRB/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MagikIsHere/LFRB/actions/workflows/ci.yml)
+
+A C++20 shared-memory messaging library for latency-sensitive applications. It pairs the in-process SPSC queue with a relocatable cross-process transport, variable-length zero-copy frames, adaptive peer parking, and read-only diagnostics.
 
 ## Product capabilities
 
@@ -28,7 +30,7 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-The GitHub Actions workflow defines Linux GCC/Clang, macOS Clang, ASan/UBSan, and TSan builds. It also runs tests, sample benchmarks, and the IPC producer/consumer plus tap/stat/unlink smoke test. These jobs must pass on the target branch before treating POSIX as validated; this Windows workspace cannot itself establish those results.
+The GitHub Actions workflow builds and tests Linux with GCC and Clang, macOS with Clang, and Ubuntu sanitizer configurations (ASan/UBSan and TSan). It also runs sample benchmarks and a separate-process IPC producer/consumer plus tap/stat/unlink smoke test. The latest run on `main` passed across this matrix. This verifies those CI configurations; it does not replace validation on your deployment hardware, operating-system versions, or compiler/runtime combination.
 
 Run the in-process example, cross-process example, and benchmarks:
 
@@ -137,9 +139,11 @@ A single unpinned Release run was reported on an Intel Core i7-1165G7 (4 cores /
 
 This is one local run, without core pinning or repeated statistical sampling. The SPSC path busy-spins while the mutex/condition-variable baseline may block, so the results compare those specific implementations and wait behaviors; they are not a controlled apples-to-apples IPC benchmark. Do not use these numbers as customer-facing performance claims. For a meaningful comparison, add repeated pinned-core runs and an IPC baseline such as a Unix-domain socket, and record exact compiler/build flags and machine conditions.
 
-## Packaging status
+## Evaluation and commercial availability
 
-CMake install/export rules are intentionally disabled while `LICENSE.txt` remains a draft or contains licensor placeholders. Finalize the commercial terms with counsel before enabling or distributing an Enterprise package. The project can be built and tested from source in the meantime; the current license file is not a commercial grant.
+The source, examples, and CI results are available for technical evaluation. The commercial license is still a draft, provides no completed commercial grant, and has not been represented as counsel-approved. Do not treat this repository as permission to use or deploy the Enterprise components. No paid package, support commitment, or production performance guarantee is currently offered.
+
+CMake install/export rules are intentionally disabled while `LICENSE.txt` remains a draft or contains licensor placeholders. Commercial distribution and package installation require a completed license and review by the licensor's counsel. The project can be built and tested from source in the meantime.
 
 After the license is finalized, the intended consumer interface is:
 
