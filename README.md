@@ -124,6 +124,19 @@ The in-process typed queue remains SPSC, requires lock-free 64-bit atomics, and 
 
 Benchmarks are local smoke/measurement tools, not performance guarantees. They do not yet pin cores, compare against Unix-domain sockets, or establish production latency claims. Collect repeated, controlled measurements on target hardware before making performance claims.
 
+### Preliminary user-machine snapshot (not a product claim)
+
+A single unpinned Release run was reported on an Intel Core i7-1165G7 (4 cores / 8 logical processors, 16 GB RAM) with Windows 11 Home, build 26300. The exact active clock, power mode, affinity, and compiler used for this particular run were not recorded. These measurements exercise the in-process SPSC queue, not the shared-memory IPC transport.
+
+| Measurement | SPSC ring | Mutex baseline |
+| --- | ---: | ---: |
+| Throughput (messages/s) | 405,778,282 | 22,153,251 |
+| Round-trip latency p50 (ns) | 200 | 200 |
+| Round-trip latency p99 (ns) | 300 | 7,600 |
+| Round-trip latency p99.9 (ns) | 2,800 | 13,000 |
+
+This is one local run, without core pinning or repeated statistical sampling. The SPSC path busy-spins while the mutex/condition-variable baseline may block, so the results compare those specific implementations and wait behaviors; they are not a controlled apples-to-apples IPC benchmark. Do not use these numbers as customer-facing performance claims. For a meaningful comparison, add repeated pinned-core runs and an IPC baseline such as a Unix-domain socket, and record exact compiler/build flags and machine conditions.
+
 ## Packaging status
 
 CMake install/export rules are intentionally disabled while `LICENSE.txt` remains a draft or contains licensor placeholders. Finalize the commercial terms with counsel before enabling or distributing an Enterprise package. The project can be built and tested from source in the meantime; the current license file is not a commercial grant.
