@@ -13,6 +13,7 @@
 #endif
 #else
 #include <cerrno>
+#include <signal.h>
 #include <time.h>
 #include <unistd.h>
 #if defined(__x86_64__)

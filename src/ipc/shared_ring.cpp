@@ -22,7 +22,8 @@ std::uint64_t align_record(std::uint32_t payload_bytes) {
 
 std::uint64_t load_index(const std::uint64_t& index,
 						 std::memory_order order = std::memory_order_acquire) noexcept {
-	return std::atomic_ref<const std::uint64_t>(index).load(order);
+	return std::atomic_ref<std::uint64_t>(
+		const_cast<std::uint64_t&>(index)).load(order);
 }
 
 void store_index(std::uint64_t& index, std::uint64_t value,
@@ -67,8 +68,9 @@ PeerHealth inspect_peer(const std::uint32_t& pid_field,
 					   const std::uint64_t& heartbeat_field,
 					   std::uint64_t stale_after_ns) noexcept {
 	PeerHealth result;
-	result.pid = std::atomic_ref<const std::uint32_t>(pid_field)
-					 .load(std::memory_order_acquire);
+	result.pid = std::atomic_ref<std::uint32_t>(
+				 const_cast<std::uint32_t&>(pid_field))
+				 .load(std::memory_order_acquire);
 	const auto heartbeat = load_index(heartbeat_field);
 	const auto now = monotonic_time_ns();
 	if (heartbeat != 0 && now >= heartbeat) {
@@ -463,8 +465,8 @@ std::uint64_t SharedRing::queued_bytes() const noexcept {
 	return distance <= capacity_ ? distance : 0;
 }
 std::uint64_t SharedRing::dropped_messages() const noexcept {
-	return control_ == nullptr ? 0 : std::atomic_ref<const std::uint64_t>(
-		control_->dropped_messages).load(std::memory_order_relaxed);
+	return control_ == nullptr ? 0 : load_index(control_->dropped_messages,
+												 std::memory_order_relaxed);
 }
 std::uint64_t SharedRing::high_water_bytes() const noexcept {
 	return control_ == nullptr ? 0 : load_index(control_->high_water_bytes,

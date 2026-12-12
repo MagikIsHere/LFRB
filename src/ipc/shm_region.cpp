@@ -107,7 +107,8 @@ std::uint64_t validate_header(const SharedControlBlock& header,
 	if (header.magic != shared_magic || header.abi_version != shared_abi_version ||
 		header.header_size != shared_header_size ||
 		header.data_offset != shared_header_size ||
-		std::atomic_ref<const std::uint32_t>(header.state_flags)
+		std::atomic_ref<std::uint32_t>(
+				const_cast<std::uint32_t&>(header.state_flags))
 				.load(std::memory_order_acquire) != shared_state_ready ||
 		header.crc32_header !=
 			crc32c(&header, offsetof(SharedControlBlock, state_flags))) {
