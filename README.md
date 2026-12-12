@@ -141,7 +141,9 @@ This is one local run, without core pinning or repeated statistical sampling. Th
 
 ## Evaluation and commercial availability
 
-The source, examples, and CI results are available for technical evaluation. The commercial license is still a draft, provides no completed commercial grant, and has not been represented as counsel-approved. Do not treat this repository as permission to use or deploy the Enterprise components. No paid package, support commitment, or production performance guarantee is currently offered.
+The source, examples, and CI results are available for technical evaluation. For evaluation questions or commercial-interest inquiries, start a [GitHub Discussion](https://github.com/MagikIsHere/LFRB/discussions). This is an inquiry channel, not a support or service-level commitment.
+
+The commercial license is still a draft, provides no completed commercial grant, and has not been represented as counsel-approved. Do not treat this repository as permission to use or deploy the Enterprise components. No paid package, support commitment, or production performance guarantee is currently offered.
 
 CMake install/export rules are intentionally disabled while `LICENSE.txt` remains a draft or contains licensor placeholders. Commercial distribution and package installation require a completed license and review by the licensor's counsel. The project can be built and tested from source in the meantime.
 
