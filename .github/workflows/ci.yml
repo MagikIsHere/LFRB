@@ -23,7 +23,7 @@ jobs:
           - os: macos-latest
             compiler: clang++
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DBUILD_TESTING=ON
       - name: Build all targets
@@ -47,6 +47,21 @@ jobs:
             ./build/lfrb_stat --unlink "$name" || true
           }
           trap cleanup EXIT
+          for attempt in {1..100}; do
+            if ./build/lfrb_stat "$name" >/dev/null 2>&1; then
+              break
+            fi
+            if ! kill -0 "$producer_pid" 2>/dev/null; then
+              cat producer.log
+              exit 1
+            fi
+            sleep 0.1
+          done
+          if ! ./build/lfrb_stat "$name" >/dev/null 2>&1; then
+            cat producer.log
+            echo "Timed out waiting for the producer to create the shared region." >&2
+            exit 1
+          fi
           ./build/lfrb_ipc_consumer "$name"
           wait "$producer_pid"
           ./build/lfrb_tap "$name" 1
@@ -66,7 +81,7 @@ jobs:
           - name: ThreadSanitizer
             flags: "-fsanitize=thread -fno-omit-frame-pointer"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Configure sanitized build
         env:
           CXX: clang++
