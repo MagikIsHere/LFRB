@@ -141,7 +141,7 @@ This is one local run, without core pinning or repeated statistical sampling. Th
 
 ## Evaluation and commercial availability
 
-The source, examples, and CI results are available for technical evaluation. For evaluation questions or commercial-interest inquiries, start a [GitHub Discussion](https://github.com/MagikIsHere/LFRB/discussions). This is an inquiry channel, not a support or service-level commitment.
+The source, examples, and CI results are available for technical evaluation. For evaluation questions or commercial-interest inquiries, start in the [Welcome / Evaluation / Commercial Inquiries discussion](https://github.com/MagikIsHere/LFRB/discussions/1). This is an inquiry channel, not a support or service-level commitment.
 
 The commercial license is still a draft, provides no completed commercial grant, and has not been represented as counsel-approved. Do not treat this repository as permission to use or deploy the Enterprise components. No paid package, support commitment, or production performance guarantee is currently offered.
 
