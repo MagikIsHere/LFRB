@@ -1,0 +1,57 @@
+LFRB ENTERPRISE COMMERCIAL LICENSE (DRAFT)
+
+IMPORTANT: This draft contains bracketed fields that the licensor must complete
+before distribution or sale. It is not legal advice and should be reviewed by
+qualified counsel in the jurisdictions where the software will be offered.
+
+Copyright (c) [YEAR] [LICENSOR LEGAL NAME]. All rights reserved.
+
+1. Definitions
+"Software" means the LFRB Enterprise source code and binaries covered by this
+license, excluding the Community Component identified in COMMUNITY-LICENSE.txt.
+"Customer" means the legal entity identified in an order form or signed license
+agreement with [LICENSOR LEGAL NAME].
+
+2. Grant
+Upon payment of applicable fees and acceptance of a written order or agreement,
+[LICENSOR LEGAL NAME] grants Customer a non-exclusive, non-transferable,
+non-sublicensable license to use, compile, and modify the Software internally
+for the number of teams, products, deployments, and environments stated in that
+order or agreement. This grant does not take effect until those commercial terms
+are completed in a signed agreement.
+
+3. Restrictions
+Except as expressly permitted by a signed agreement or applicable law, Customer
+must not publish, sell, sublicense, rent, or distribute the Software or a
+modified version; provide the Software as a hosted service to third parties;
+remove proprietary notices; or use the Software beyond the purchased scope.
+Customer may provide source code to its employees and contractors who need it
+for the permitted internal use and are bound by confidentiality obligations.
+
+4. Ownership
+The Software is licensed, not sold. [LICENSOR LEGAL NAME] retains its rights in
+the Software. Customer retains its rights in materials it independently creates;
+rights in modifications and feedback must be specified in the signed agreement.
+
+5. Support and warranty
+Support, service levels, warranties, indemnities, fees, renewal, termination,
+confidentiality, governing law, and liability limits are only as stated in the
+signed order or agreement. Except where that signed agreement says otherwise,
+the Software is provided "AS IS" to the maximum extent permitted by law.
+
+6. Termination
+The signed agreement must describe termination and its effect. Upon termination,
+Customer must stop the uses that are no longer licensed and handle copies as
+specified in that agreement, subject to applicable law.
+
+7. Community Component
+The standalone in-process SPSC component at include/lfrb/spsc_ring_buffer.hpp
+is offered under the separate MIT license in COMMUNITY-LICENSE.txt. That license
+does not grant rights to the Enterprise shared-memory IPC, framing, recovery, or
+diagnostic components.
+
+8. No implied rights
+All rights not expressly granted in a signed commercial agreement or the
+Community Component license are reserved.
+
+Commercial inquiries: [LICENSOR CONTACT EMAIL]

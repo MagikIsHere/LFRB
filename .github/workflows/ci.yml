@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: ${{ matrix.os }} / ${{ matrix.compiler }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            compiler: g++
+          - os: ubuntu-latest
+            compiler: clang++
+          - os: macos-latest
+            compiler: clang++
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DBUILD_TESTING=ON
+      - name: Build all targets
+        run: cmake --build build --parallel 2
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
+      - name: Run benchmarks
+        run: |
+          ./build/lfrb_benchmark 100000
+          ./build/lfrb_latency 10000
+      - name: Smoke-test IPC demo and diagnostic tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          name="/lfrb_ci_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
+          ./build/lfrb_ipc_producer "$name" > producer.log 2>&1 &
+          producer_pid=$!
+          cleanup() {
+            kill "$producer_pid" 2>/dev/null || true
+            wait "$producer_pid" 2>/dev/null || true
+            ./build/lfrb_stat --unlink "$name" || true
+          }
+          trap cleanup EXIT
+          ./build/lfrb_ipc_consumer "$name"
+          wait "$producer_pid"
+          ./build/lfrb_tap "$name" 1
+          ./build/lfrb_stat "$name"
+          ./build/lfrb_stat --unlink "$name"
+          trap - EXIT
+
+  sanitizers:
+    name: Ubuntu / ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: AddressSanitizer + UndefinedBehaviorSanitizer
+            flags: "-fsanitize=address,undefined -fno-omit-frame-pointer"
+          - name: ThreadSanitizer
+            flags: "-fsanitize=thread -fno-omit-frame-pointer"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure sanitized build
+        env:
+          CXX: clang++
+        run: >-
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo
+          -DCMAKE_CXX_FLAGS="${{ matrix.flags }}"
+          -DCMAKE_EXE_LINKER_FLAGS="${{ matrix.flags }}"
+          -DBUILD_TESTING=ON
+      - name: Build all targets
+        run: cmake --build build --parallel 2
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure

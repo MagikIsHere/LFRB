@@ -1,0 +1,24 @@
+MIT License
+
+Copyright (c) 2026 LFRB contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the in-process SPSC component provided at
+include/lfrb/spsc_ring_buffer.hpp and identified as the "Community Component"
+in the project documentation, to deal in the Community Component without
+restriction, including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Community Component,
+and to permit
+persons to whom the Community Component is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Community Component.
+
+THE COMMUNITY COMPONENT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE COMMUNITY COMPONENT OR THE USE OR OTHER
+DEALINGS IN THE COMMUNITY COMPONENT.
